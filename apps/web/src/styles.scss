@@ -1,0 +1,113 @@
+/* =====================================================================
+   Global styles & design tokens for the Hand Betting Game.
+   A refined "Mahjong parlour" aesthetic: deep jade felt, ivory tiles,
+   warm gold accents. All visual constants live here as CSS custom
+   properties so theming is a single-file change.
+   ===================================================================== */
+
+:root {
+  /* Palette */
+  --c-felt-900: #0a2a23;
+  --c-felt-800: #0e3a30;
+  --c-felt-700: #134d3f;
+  --c-felt-600: #1b6450;
+  --c-ivory: #f6f1e3;
+  --c-ivory-shade: #e7ddc6;
+  --c-ink: #1c2521;
+  --c-ink-soft: #41514a;
+
+  --c-gold: #e3b341;
+  --c-gold-soft: #f0d493;
+  --c-jade: #36c2a0;
+  --c-jade-deep: #1f9e80;
+  --c-crimson: #d6453d;
+  --c-crimson-soft: #f0837c;
+
+  /* Semantic */
+  --c-bg: radial-gradient(circle at 50% -10%, var(--c-felt-600), var(--c-felt-800) 55%, var(--c-felt-900));
+  --c-surface: rgba(255, 255, 255, 0.06);
+  --c-surface-strong: rgba(255, 255, 255, 0.1);
+  --c-border: rgba(255, 255, 255, 0.14);
+  --c-text: #eef3f0;
+  --c-text-dim: #9fb4ac;
+
+  --c-win: var(--c-jade);
+  --c-loss: var(--c-crimson);
+
+  /* Typography */
+  --font-sans: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+  --font-display: 'Georgia', 'Times New Roman', serif;
+
+  /* Spacing scale */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-8: 3rem;
+
+  /* Radii & shadows */
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --shadow-tile: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  --shadow-panel: 0 18px 50px rgba(0, 0, 0, 0.45);
+  --shadow-glow-gold: 0 0 0 2px var(--c-gold), 0 0 22px rgba(227, 179, 65, 0.45);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur: 260ms;
+  --dur-slow: 460ms;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--c-text);
+  background: var(--c-bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-glow-gold);
+  border-radius: var(--r-sm);
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
